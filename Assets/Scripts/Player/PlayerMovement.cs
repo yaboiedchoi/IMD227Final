@@ -3,15 +3,12 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] Transform orientation;
     [SerializeField] Rigidbody rb;
 
     #region Physics Variables
     public float moveSpeed = 7f;
     public float jumpForce = 6f;
     #endregion
-
-    private Vector3 initialPosition;
 
     #region Actions
     private InputActionMap actionMap;
@@ -26,7 +23,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] LayerMask phantomLayer;
     private float radius = .4f;
 
-    // For the Miku Playermodel apparently maxDistance = 1f, anchorModifier = Vector3(0, 0, 0) works
     private float maxDistance = .2f;
     private Vector3 anchorModifier = new Vector3(0, .5f, 0); 
     public bool isGrounded {get; private set;}= true;
@@ -49,8 +45,6 @@ public class PlayerMovement : MonoBehaviour
 
         jumpAction.performed += ReadJumpInput;
         jumpAction.canceled += ResetJumpInput;
-
-        initialPosition = transform.position;
     }
 
     void FixedUpdate()
@@ -69,7 +63,7 @@ public class PlayerMovement : MonoBehaviour
     void Move()
     {   
         // Direction
-        Vector3 movementDir = (orientation.forward * movementInput.y + orientation.right * movementInput.x).normalized;
+        Vector3 movementDir = new Vector3(movementInput.x, 0, movementInput.y).normalized;
 
         // Direction * moveSpeed (keeps the current y velocity)
         Vector3 velocity = new Vector3(movementDir.x * moveSpeed, rb.linearVelocity.y, movementDir.z * moveSpeed);
@@ -109,22 +103,5 @@ public class PlayerMovement : MonoBehaviour
 
     }
     #endregion
-
-    public void ResetPlayer()
-    {
-        // Debug.Log("Player Resetted (Player Movmenet)");
-        
-        movementInput = Vector2.zero;
-        rb.linearVelocity = Vector3.zero;
-        isGrounded = true;
-
-        // Position Reset
-        // This resets the position with the rb (which follows physics). 
-        // Character doesn't randomly tp back now
-        rb.position = initialPosition;
-        // This resets the position with transform which the linerenderer uses so an extra point isn't captured
-        transform.position = initialPosition;
-
-    }
 }
 
