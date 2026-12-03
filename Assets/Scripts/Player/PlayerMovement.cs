@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     #region Physics Variables
     public float moveSpeed = 7f;
     public float jumpForce = 6f;
+
+    // Scale to modify look around speed
     public float scaleModifier = .15f;
     #endregion
 
@@ -24,12 +26,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     private float radius = .4f;
     private float maxDistance = .2f;
+
+    // This is used for the ground check: Modifies where the Spherecast shoots out from relative to the anchor of the character model
     private Vector3 anchorModifier = new Vector3(0, .5f, 0); 
     public bool isGrounded {get; private set;}= true;
     #endregion
 
+    // Ref to current Y Look
     private float rotateUp = 0;
-    private float maxUp = 80f;
+    
+    // MaxAndMin Y look
+    private float maxUp = 60f;
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -51,17 +58,9 @@ public class PlayerMovement : MonoBehaviour
         jumpAction.canceled += ResetJumpInput;
     }
 
-    void Update() 
+    void Update()
     {
-        Vector2 mouseChange = Mouse.current.delta.ReadValue();
-        Vector2 scaledMouseChange = mouseChange * scaleModifier;
-
-        transform.Rotate(Vector3.up * scaledMouseChange.x);
-
-        rotateUp -= scaledMouseChange.y;
-        rotateUp = Mathf.Clamp(rotateUp, -maxUp, maxUp);
-        holder.localRotation = Quaternion.Euler(rotateUp, 0f, 0f);
-
+        MouseCheck();
     }
 
     void FixedUpdate()
@@ -69,6 +68,23 @@ public class PlayerMovement : MonoBehaviour
         GroundCheck();
         Jump();
         Move();
+    }
+    
+    void MouseCheck()
+    {
+        // Change x,y from last positoin
+        Vector2 mouseChange = Mouse.current.delta.ReadValue();
+        Vector2 scaledMouseChange = mouseChange * scaleModifier;
+        
+        // Rotated around the Y-Axis, (rotates around)
+        transform.Rotate(Vector3.up * scaledMouseChange.x); 
+        
+        // Lower numbers are higher in unity since it goes from 0 at the top left
+        // -= To account for that, += gives us inverted looking
+        rotateUp -= scaledMouseChange.y;
+
+        rotateUp = Mathf.Clamp(rotateUp, -maxUp, maxUp);
+        holder.localRotation = Quaternion.Euler(rotateUp, 0f, 0f);
     }
 
     void GroundCheck()
