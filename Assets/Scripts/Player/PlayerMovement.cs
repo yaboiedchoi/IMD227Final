@@ -72,17 +72,21 @@ public class PlayerMovement : MonoBehaviour
     
     void MouseCheck()
     {
-        // Change x,y from last positoin
+        // Change x,y from last position (moving down is neg, moving up is pos)
         Vector2 mouseChange = Mouse.current.delta.ReadValue();
+        // Debug.Log(mouseChange);
+        
+        // Modified since it's raw pixels
         Vector2 scaledMouseChange = mouseChange * scaleModifier;
         
         // Rotated around the Y-Axis, (rotates around)
         transform.Rotate(Vector3.up * scaledMouseChange.x); 
         
-        // Lower numbers are higher in unity since it goes from 0 at the top left
-        // -= To account for that, += gives us inverted looking
+        // Lower numbers are higher in unity since it goes from 0, 0 at the bottom left
+        // -= To account for that, += gives us inverted looking (since its left handed rotations)
         rotateUp -= scaledMouseChange.y;
 
+        
         rotateUp = Mathf.Clamp(rotateUp, -maxUp, maxUp);
         holder.localRotation = Quaternion.Euler(rotateUp, 0f, 0f);
     }
