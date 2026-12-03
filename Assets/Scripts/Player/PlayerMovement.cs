@@ -4,10 +4,12 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] Rigidbody rb;
+    [SerializeField] Transform holder;
 
     #region Physics Variables
     public float moveSpeed = 7f;
     public float jumpForce = 6f;
+    public float scaleModifier = .15f;
     #endregion
 
     #region Actions
@@ -20,16 +22,18 @@ public class PlayerMovement : MonoBehaviour
     
     #region GroundCheck
     [SerializeField] LayerMask groundLayer;
-    [SerializeField] LayerMask phantomLayer;
     private float radius = .4f;
-
     private float maxDistance = .2f;
     private Vector3 anchorModifier = new Vector3(0, .5f, 0); 
     public bool isGrounded {get; private set;}= true;
     #endregion
 
+    private float rotateUp = 0;
+    private float maxUp = 80f;
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+
         // Removes the jitteriness from the RigidBody
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
@@ -47,6 +51,19 @@ public class PlayerMovement : MonoBehaviour
         jumpAction.canceled += ResetJumpInput;
     }
 
+    void Update() 
+    {
+        Vector2 mouseChange = Mouse.current.delta.ReadValue();
+        Vector2 scaledMouseChange = mouseChange * scaleModifier;
+
+        transform.Rotate(Vector3.up * scaledMouseChange.x);
+
+        rotateUp -= scaledMouseChange.y;
+        rotateUp = Mathf.Clamp(rotateUp, -maxUp, maxUp);
+        holder.localRotation = Quaternion.Euler(rotateUp, 0f, 0f);
+
+    }
+
     void FixedUpdate()
     {
         GroundCheck();
@@ -57,13 +74,13 @@ public class PlayerMovement : MonoBehaviour
     void GroundCheck()
     {
         // Raycasts a Sphere down from position - anchorModifier. If it hits the groundLayer or the phantomLayer you are grounded.
-        isGrounded = Physics.SphereCast(transform.position - anchorModifier, radius, Vector3.down, out _, maxDistance, groundLayer | phantomLayer);
+        isGrounded = Physics.SphereCast(transform.position - anchorModifier, radius, Vector3.down, out _, maxDistance, groundLayer);
     }
     
     void Move()
     {   
         // Direction
-        Vector3 movementDir = new Vector3(movementInput.x, 0, movementInput.y).normalized;
+        Vector3 movementDir = (transform.right * movementInput.x + transform.forward * movementInput.y).normalized;
 
         // Direction * moveSpeed (keeps the current y velocity)
         Vector3 velocity = new Vector3(movementDir.x * moveSpeed, rb.linearVelocity.y, movementDir.z * moveSpeed);
