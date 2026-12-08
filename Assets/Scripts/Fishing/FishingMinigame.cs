@@ -192,6 +192,7 @@ public class FishingMinigame : MonoBehaviour
             if (score >= 400)
             {
                 catchText = "Rare Catch!";
+                // rare logic
                 loot = lootTable.GetItem(LootTable.Rarity.Rare);
             }
             // uncommon
@@ -209,7 +210,7 @@ public class FishingMinigame : MonoBehaviour
                 loot = lootTable.GetItem(LootTable.Rarity.Common);
             }
 
-            Debug.Log(loot);
+            loot.PrintAttributes();
 
             // destroy itself after 3 seconds
             Destroy(gameObject, 3.0f);

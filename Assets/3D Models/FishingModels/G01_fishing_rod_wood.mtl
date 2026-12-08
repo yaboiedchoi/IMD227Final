@@ -1,0 +1,56 @@
+# OhmTap G01_fishing_rod_wood materials
+newmtl leather_dark
+Kd 0.3137 0.2196 0.1490
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl wood_dark
+Kd 0.3608 0.2510 0.1569
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl bamboo
+Kd 0.7686 0.6902 0.4078
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl bamboo_dark
+Kd 0.6275 0.5490 0.2980
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl string
+Kd 0.9098 0.8863 0.8078
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl bobber_red
+Kd 0.8235 0.1961 0.1725
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
+
+newmtl bobber_white
+Kd 0.9412 0.9333 0.9020
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+Ns 20
+d 1
+illum 2
