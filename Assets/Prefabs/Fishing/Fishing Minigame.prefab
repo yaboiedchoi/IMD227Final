@@ -663,7 +663,7 @@ Transform:
   m_GameObject: {fileID: 8865551345664663556}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 593.93677, y: -0, z: 746.75323}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -695,3 +695,4 @@ MonoBehaviour:
   scoreText: {fileID: 1227026344637405842}
   fishingTime: 5
   timerRect: {fileID: 8412021258204411254}
+  newGame: {fileID: 0}
