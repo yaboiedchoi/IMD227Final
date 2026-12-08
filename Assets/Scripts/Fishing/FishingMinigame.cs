@@ -45,7 +45,7 @@ public class FishingMinigame : MonoBehaviour
         score = 0;
 
         sweetSpotRect = sweetSpot.GetComponent<RectTransform>();
-        sweetSpotRect = sourSpot.GetComponent<RectTransform>();
+        sourSpotRect = sourSpot.GetComponent<RectTransform>();
     }
 
     // Update is called once per frame
@@ -111,27 +111,26 @@ public class FishingMinigame : MonoBehaviour
 
         // get center loc range (-250 - 250)
         float centerLocBar = (centerLoc * 500f) - 250f;
-        Debug.Log(centerLocBar);
-        // get edge loc range (-250 - 250)
-        float sweetEdgeBar = sweetEdge * 500f;
-        float sourEdgeBar = sourEdge * 500f;
 
-        // set sweet spot location
-        sweetSpot.transform.localPosition = new Vector3(Mathf.Max(centerLocBar - sweetEdgeBar, -250f),
-                                                       sourSpot.transform.localPosition.y, 
-                                                       sourSpot.transform.localPosition.z);
+        // set both zones, clamped to the bar edges at -250 and 250
+        SetZone(sweetSpot, sweetSpotRect, centerLocBar, sweetEdge * 500f);
+        SetZone(sourSpot, sourSpotRect, centerLocBar, sourEdge * 500f);
+    }
 
-        
-        sweetSpotRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 
-            centerLocBar + sweetEdgeBar > 250f ? 250f - centerLocBar : centerLocBar + sweetEdgeBar);
+    // positions a zone over a specific position
+    private void SetZone(GameObject zone, RectTransform rect, float center, float halfWidth)
+    {
+        // calculate left and right positions, clamped at -250 and 250
+        float left  = Mathf.Max(center - halfWidth, -250f);
+        float right = Mathf.Min(center + halfWidth,  250f);
 
-        // set width of the sour spot (transform is on the left side of the rectangle)
-        sourSpot.transform.localPosition = new Vector3(Mathf.Max(centerLocBar - sourEdgeBar, -250f),
-                                                       sourSpot.transform.localPosition.y, 
-                                                       sourSpot.transform.localPosition.z);
+        // set left side location (rect has pivot of 0)
+        zone.transform.localPosition = new Vector3(left,
+                                                   zone.transform.localPosition.y,
+                                                   zone.transform.localPosition.z);
 
-        
-        sourSpotRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 
-            centerLocBar + sourEdgeBar < -250f ? sweetEdge);
+        // set size of rect
+        // set to 0 if the difference is negative
+        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Mathf.Max(right - left, 0f));
     }
 }
