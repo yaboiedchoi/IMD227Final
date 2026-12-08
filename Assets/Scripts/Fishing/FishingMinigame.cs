@@ -1,7 +1,11 @@
+using System.Drawing;
+using Unity.Burst.Intrinsics;
+using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
 public class FishingMinigame : MonoBehaviour
 {
@@ -21,9 +25,6 @@ public class FishingMinigame : MonoBehaviour
     [SerializeField]
     private float score;
 
-    // ui values
-    [SerializeField]
-    private GameObject bar;
     [SerializeField]
     private GameObject player;
     
@@ -35,15 +36,40 @@ public class FishingMinigame : MonoBehaviour
     private GameObject sourSpot;
     private RectTransform sourSpotRect;
 
+    // perlin noise
+    private float seed;
+    private float time;
+
+    // text UI
+    [SerializeField]
+    private Text scoreText;
+    private string catchText;
+
+    // total fishing time
+    [SerializeField]
+    private float fishingTime;
+
+    // fishing time UI
+    [SerializeField]
+    private RectTransform timerRect;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Random.InitState((int)(Random.value * 100));
-        centerLoc = Random.value;
+        // setup perlin noise
+        seed = UnityEngine.Random.value * 1000f;
+        time = 0f;
+
+        // using 2D perlin noise not 1D because the fishing minigame 
+        // should be different every time
+        centerLoc = Mathf.PerlinNoise(seed, time);
         playerLoc = centerLoc;
 
+        // init
         score = 0;
+        catchText = "";
 
+        // get rect objects
         sweetSpotRect = sweetSpot.GetComponent<RectTransform>();
         sourSpotRect = sourSpot.GetComponent<RectTransform>();
     }
@@ -51,11 +77,24 @@ public class FishingMinigame : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // update all values for fishing
-        UpdateValues();
+        // update the game logic (loot table and timer)
+        UpdateGame();
 
-        // update all UI elements
-        UpdateDraw();
+        // if game is active
+        if (fishingTime >= 0)
+        {
+            // update all values for fishing
+            UpdateValues();
+
+            // update all bar UI elements
+            UpdateDraw();
+
+            // update timer UI
+            UpdateTimerUI();
+        }
+
+        // update score UI
+        UpdateScore();
     }
 
     private void UpdateValues()
@@ -77,17 +116,9 @@ public class FishingMinigame : MonoBehaviour
         }
 
         // randomly move around fishing sweet spot
-        // value will be between -0.25 - 0.75, or -0.75 to 0.25, depending on centerLoc being on left or right half
-        centerLoc += 
-            (centerLoc >= 0.5f ? 
-                // if centerLoc is above half
-                // add somewhere between -0.75 to 0.25 to the value
-                (Random.value - 0.75f) : 
-                // if centerLoc is below half
-                // add somewhere between -0.25 to 0.75 to the value
-                (Random.value - 0.25f)
-            // multiply by speed and time
-            ) * moveSpeed * Time.deltaTime;
+        // value will wander around middle
+        time += moveSpeed * Time.deltaTime;
+        centerLoc = Mathf.PerlinNoise(seed, time);
 
         // scoring
         // add 100 points per second of being inside the sweet spot
@@ -132,5 +163,51 @@ public class FishingMinigame : MonoBehaviour
         // set size of rect
         // set to 0 if the difference is negative
         rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Mathf.Max(right - left, 0f));
+    }
+    
+    // update score ui
+    private void UpdateScore()
+    {
+        scoreText.text = (int)score + " Points" + "\n" + catchText;
+    }
+
+    private void UpdateGame()
+    {
+        // count down time fishing
+        if (fishingTime >= 0)
+            fishingTime -= Time.deltaTime;
+        // when fishing time is up
+        else
+        {
+            // figure out loot
+            // TODO: implement loot tables
+
+            // rare
+            if (score >= 400)
+            {
+                catchText = "Rare Catch!";
+                // rare logic
+            }
+            // uncommon
+            else if (score >= 250)
+            {
+                catchText = "Uncommon Catch!";
+                // uncommon logic
+            }
+            // common
+            else
+            {
+                catchText = "Common Catch!";
+                // common logic
+            }
+
+            // destroy itself after 3 seconds
+            Destroy(gameObject, 3.0f);
+        }
+    }
+
+    private void UpdateTimerUI()
+    {
+        timerRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, fishingTime * 100f);
     }
 }
