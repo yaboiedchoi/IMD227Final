@@ -53,6 +53,9 @@ public class FishingMinigame : MonoBehaviour
     [SerializeField]
     private RectTransform timerRect;
 
+    // LootTable
+    private LootTable lootTable;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -72,6 +75,8 @@ public class FishingMinigame : MonoBehaviour
         // get rect objects
         sweetSpotRect = sweetSpot.GetComponent<RectTransform>();
         sourSpotRect = sourSpot.GetComponent<RectTransform>();
+
+        lootTable = LootTable.instance;
     }
 
     // Update is called once per frame
@@ -179,6 +184,7 @@ public class FishingMinigame : MonoBehaviour
         // when fishing time is up
         else
         {
+            Item loot = null; 
             // figure out loot
             // TODO: implement loot tables
 
@@ -186,20 +192,24 @@ public class FishingMinigame : MonoBehaviour
             if (score >= 400)
             {
                 catchText = "Rare Catch!";
-                // rare logic
+                loot = lootTable.GetItem(LootTable.Rarity.Rare);
             }
             // uncommon
             else if (score >= 250)
             {
                 catchText = "Uncommon Catch!";
                 // uncommon logic
+                loot = lootTable.GetItem(LootTable.Rarity.Uncommon);
             }
             // common
             else
             {
                 catchText = "Common Catch!";
                 // common logic
+                loot = lootTable.GetItem(LootTable.Rarity.Common);
             }
+
+            Debug.Log(loot);
 
             // destroy itself after 3 seconds
             Destroy(gameObject, 3.0f);
