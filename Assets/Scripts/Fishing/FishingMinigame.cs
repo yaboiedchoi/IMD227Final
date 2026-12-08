@@ -77,6 +77,7 @@ public class FishingMinigame : MonoBehaviour
         sourSpotRect = sourSpot.GetComponent<RectTransform>();
 
         lootTable = LootTable.instance;
+
     }
 
     // Update is called once per frame
@@ -212,6 +213,8 @@ public class FishingMinigame : MonoBehaviour
 
             loot.PrintAttributes();
 
+            // reset the timer 
+            NewGameTest.Instance.ResetTimer();
             // destroy itself after 3 seconds
             Destroy(gameObject, 3.0f);
         }
