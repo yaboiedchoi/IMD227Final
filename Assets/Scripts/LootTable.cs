@@ -6,7 +6,7 @@ public class LootTable : MonoBehaviour
     public Item[] commonItems;
     public Item[] uncommonItems;
     public Item[] rareItems;
-
+    
     public enum Rarity
     {
         Rare,
@@ -15,7 +15,8 @@ public class LootTable : MonoBehaviour
     }
 
     void Awake()
-    {
+    {   
+        // Singleton pattern
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -24,14 +25,16 @@ public class LootTable : MonoBehaviour
 
         instance = this;
     }
-
+    
     public Item GetItem(Rarity rarity)
     {   
         Item newDrop = null;
 
+        // Switch statement looks nicer
         switch (rarity)
         {   
             // Random.Range is maxEclusive
+            // Random item from the arr
             case Rarity.Common:
                 newDrop = commonItems[Random.Range(0, commonItems.Length)];
                 break;
@@ -46,6 +49,7 @@ public class LootTable : MonoBehaviour
                 break;
         }
 
+        // Returns the actual Item so it can be spawned by the ItemManager
         return newDrop;
     }
 }
