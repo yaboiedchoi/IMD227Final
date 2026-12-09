@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c888967694b6d940a9bb4a6c0794644, type: 3}
-  m_Name: RareFish
+  m_Name: BigShrimp
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemPrefab: {fileID: 8095513665970235690, guid: f24f8d870c79ec94faf33cf23503cea6, type: 3}
-  Name: RareFish
-  Value: 100
+  itemPrefab: {fileID: 8396013482773948707, guid: 34150e959204b6040923795aac095bf4, type: 3}
+  Name: BigShrimp
+  Value: 1000

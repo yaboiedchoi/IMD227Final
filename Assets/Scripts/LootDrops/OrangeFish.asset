@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c888967694b6d940a9bb4a6c0794644, type: 3}
-  m_Name: UncommonFish
+  m_Name: OrangeFish
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemPrefab: {fileID: 2022036273397845949, guid: 7c6303ea4f279a0448f7e38470d26ca2, type: 3}
-  Name: UncommonFish
+  itemPrefab: {fileID: 2394626772588186374, guid: 9d1b73df79443dc4d8dfe0609e4eed9e, type: 3}
+  Name: Nemo
   Value: 50
