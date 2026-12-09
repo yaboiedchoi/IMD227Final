@@ -415,6 +415,7 @@ MonoBehaviour:
   fishingManager: {fileID: 0}
   fishingPrefab: {fileID: 8865551345664663556, guid: 1848236077f2c2544b16f7c5907b1c6c, type: 3}
   time: 0
+  itemManager: {fileID: 0}
 --- !u!4 &1315735690
 Transform:
   m_ObjectHideFlags: 0
@@ -438,6 +439,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1227026344637405842, guid: 1848236077f2c2544b16f7c5907b1c6c, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 11fb4a1d9a47af64cbf8bc5b8f34bea7, type: 3}
     - target: {fileID: 1241899122886836101, guid: 1848236077f2c2544b16f7c5907b1c6c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 593.93677
