@@ -14,6 +14,8 @@ public class NewGameTest : MonoBehaviour
 
     [SerializeField]
     private float time;
+    [SerializeField] 
+    public ItemManager itemManager;
 
     void Awake()
     {

@@ -55,6 +55,8 @@ public class FishingMinigame : MonoBehaviour
 
     // LootTable
     private LootTable lootTable;
+    private NewGameTest newGameTest;
+    private bool shouldUpdate = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -77,30 +79,35 @@ public class FishingMinigame : MonoBehaviour
         sourSpotRect = sourSpot.GetComponent<RectTransform>();
 
         lootTable = LootTable.instance;
+        newGameTest = NewGameTest.Instance;
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        // update the game logic (loot table and timer)
-        UpdateGame();
-
-        // if game is active
-        if (fishingTime >= 0)
+        if (shouldUpdate)
         {
-            // update all values for fishing
-            UpdateValues();
+            // update the game logic (loot table and timer)
+            UpdateGame();
 
-            // update all bar UI elements
-            UpdateDraw();
+            // if game is active
+            if (fishingTime >= 0)
+            {
+                // update all values for fishing
+                UpdateValues();
 
-            // update timer UI
-            UpdateTimerUI();
+                // update all bar UI elements
+                UpdateDraw();
+
+                // update timer UI
+                UpdateTimerUI();
+            }
+
+            // update score UI
+            UpdateScore();
         }
 
-        // update score UI
-        UpdateScore();
     }
 
     private void UpdateValues()
@@ -184,7 +191,8 @@ public class FishingMinigame : MonoBehaviour
             fishingTime -= Time.deltaTime;
         // when fishing time is up
         else
-        {
+        {   
+            shouldUpdate = false;
             Item loot = null; 
             // figure out loot
             // TODO: implement loot tables
@@ -212,6 +220,7 @@ public class FishingMinigame : MonoBehaviour
             }
 
             loot.PrintAttributes();
+            newGameTest.itemManager.CreateItem(loot.itemPrefab);
 
             // reset the timer 
             NewGameTest.Instance.ResetTimer();
@@ -219,6 +228,8 @@ public class FishingMinigame : MonoBehaviour
             Destroy(gameObject, 3.0f);
         }
     }
+
+
 
     private void UpdateTimerUI()
     {
