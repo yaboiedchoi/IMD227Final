@@ -1,9 +1,12 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class FishingController : MonoBehaviour
 {
+    public static FishingController Instance { get; private set;}
+
     [SerializeField]
     private bool bobberOut;
 
@@ -25,6 +28,42 @@ public class FishingController : MonoBehaviour
 
     [SerializeField]
     private float throwForce;
+
+
+    // properties
+    public bool BobberOut
+    {
+        get { return bobberOut; }
+        set
+        {
+            // only do anything if disabling bobber
+            if (!value)
+            {
+                bobberOut = false;
+                DisableRB();
+                // bring back bobber
+                bobber.transform.localPosition = defaultLocation;
+                // re enable player movement
+                pm.enabled = true;
+            }
+            else
+            {
+                Debug.LogWarning("Unable to enable bobber using property!");
+            }
+        }
+    }
+
+    void Awake()
+    {
+        // destory if duplicate instance
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -66,10 +105,10 @@ public class FishingController : MonoBehaviour
             }
         }
 
-        if (bobberOut && bobber.transform.position.y < 0.001f)
+        if (bobberOut && bobber.transform.position.y < 0)
         {
             bobber.transform.position = new Vector3(bobber.transform.position.x, 
-                                                    0.001f,
+                                                    0,
                                                     bobber.transform.position.z);
             bobberRb.linearVelocity = Vector3.zero;
             bobberRb.angularVelocity = Vector3.zero;

@@ -224,6 +224,8 @@ public class FishingMinigame : MonoBehaviour
 
             // reset the timer 
             NewGameTest.Instance.ResetTimer();
+            // bring back bobber
+            FishingController.Instance.BobberOut = false;
             // destroy itself after 3 seconds
             Destroy(gameObject, 3.0f);
         }

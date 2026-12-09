@@ -1,3 +1,4 @@
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -42,7 +43,8 @@ public class NewGameTest : MonoBehaviour
         {
             fishingManager = Instantiate(fishingPrefab);
         }
-        else if (time > 0)
+        // count down timer if bobber is out
+        else if (time > 0 && FishingController.Instance.BobberOut)
         {
             time -= Time.deltaTime;
         }
