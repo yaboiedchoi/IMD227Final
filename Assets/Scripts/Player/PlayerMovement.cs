@@ -37,6 +37,22 @@ public class PlayerMovement : MonoBehaviour
     
     // MaxAndMin Y look
     private float maxUp = 60f;
+
+    // player controllability
+    private bool mouseMove;
+    private bool keyboardMove;
+
+    public bool MouseMove
+    {
+        get; set;
+    }
+
+    public bool KeyboardMove
+    {
+        get; set;
+    }
+
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -56,18 +72,29 @@ public class PlayerMovement : MonoBehaviour
 
         jumpAction.performed += ReadJumpInput;
         jumpAction.canceled += ResetJumpInput;
+
+        mouseMove = true;
+        keyboardMove = true;
     }
 
     void Update()
     {
-        MouseCheck();
+        if (mouseMove)
+        {
+            MouseCheck();
+            // Debug.Log("mouse is moving");
+        }
     }
 
     void FixedUpdate()
     {
         GroundCheck();
         Jump();
-        Move();
+        if (keyboardMove)
+        {
+            Move();
+            // Debug.Log("keyboard is moving");
+        }
     }
     
     void MouseCheck()
